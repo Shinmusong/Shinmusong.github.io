@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三国PP 官方网站 · 一拖就攻城的 Q 版三国</title>
+<meta name="description" content="三国PP：城会自己长兵，手指一拖就派兵攻城的 Q 版三国即时策略游戏。28 位名将、汉末 13 州统一天下。TapTap 免费畅玩。">
+<meta name="keywords" content="三国PP,三国,策略游戏,攻城,Q版三国,TapTap">
+<meta name="theme-color" content="#102449">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三国PP · 一拖就攻城的 Q 版三国">
+<meta property="og:description" content="城会自己长兵，手指一拖就派兵攻城。28 位名将、汉末 13 州统一天下。">
+<meta property="og:image" content="https://shinmusong.github.io/img/og.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/hero_1920.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/hero_m.webp" media="(max-width: 760px)">
+<style>
+@font-face{font-family:"PP Title";src:url("fonts/title.woff2") format("woff2");font-display:swap}
+:root{
+  --bg:#102449; --bg2:#0b1a37; --ink:#fff; --mute:#c8d6f0; --gold:#ffd23f; --line:#0b0f2c;
+  --tap:#14c4cf; --tap2:#0b9aa3; --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--wrap),100% - 32px);margin:0 auto}
+.t{font-family:"PP Title","PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;letter-spacing:.04em}
+/* 游戏里的字：白字 + 深色粗描边 */
+.st{color:#fff;-webkit-text-stroke:6px var(--line);paint-order:stroke fill;text-shadow:0 3px 0 var(--line)}
+
+/* 顶栏 */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;height:60px;display:flex;align-items:center;transition:background .25s,box-shadow .25s;padding-top:env(safe-area-inset-top)}
+.top.on{background:rgba(11,26,55,.94);box-shadow:0 2px 0 var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px}
+.brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:700}
+.nav a:not(.btn){color:#e6eeff}.nav a:not(.btn):hover{color:var(--gold)}
+
+/* TapTap 下载（页面唯一的游戏入口）：游戏按钮的做法——深色粗描边 + 上半高光 + 底部厚边 */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#4fe6ee 0,#1bcbd6 48%,#10b3be 52%,#0ea6b0 100%);color:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:inset 0 -6px 0 rgba(0,70,80,.35),0 5px 0 var(--line);white-space:nowrap;font-family:"PP Title","PingFang SC",sans-serif;-webkit-text-stroke:5px var(--line);paint-order:stroke fill;transition:transform .1s,box-shadow .1s}
+.btn:before{content:"";position:absolute;left:10px;right:10px;top:4px;height:30%;border-radius:10px;background:rgba(255,255,255,.28);pointer-events:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -4px 0 rgba(0,70,80,.35),0 1px 0 var(--line)}
+.btn .tp{display:grid;place-items:center;background:#fff;color:var(--tap2);border:2px solid var(--line);border-radius:10px;font:italic 900 15px/1 -apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em;-webkit-text-stroke:0}
+.btn-s{height:42px;padding:0 16px 0 8px;font-size:17px;border-radius:13px}
+.btn-s .tp{width:26px;height:26px;font-size:11px;border-radius:7px}
+.btn-l{height:70px;padding:0 34px 0 12px;font-size:26px}
+.btn-l .tp{width:46px;height:46px;font-size:17px;border-radius:12px}
+
+/* 首屏 */
+.hero{position:relative;min-height:100vh;min-height:100svh;max-height:980px;display:flex;align-items:flex-end;overflow:hidden;padding:0}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:50% 40%}
+.hero:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(11,26,55,.55) 0,rgba(11,26,55,0) 18%),
+  linear-gradient(90deg,rgba(11,26,55,0) 45%,rgba(11,26,55,.5) 100%),
+  linear-gradient(0deg,var(--bg) 0,rgba(16,36,73,.8) 15%,rgba(16,36,73,0) 45%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 0 64px}
+.hero .wrap{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.hero .logo{width:min(460px,34vw);filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));margin-bottom:4px}
+.hero h1{font-size:clamp(28px,3.4vw,44px);line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{margin:6px 0 24px;font-size:clamp(15px,1.5vw,18px);font-weight:700;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.8)}
+.hero .note{margin-top:14px;font-size:13px;color:#dbe6ff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* 区块 */
+section{padding:84px 0}
+.alt{background:var(--bg2)}
+.hd{text-align:center;margin-bottom:40px}
+/* 标题缎带：游戏内黄缎带，两头不拉伸 */
+.rib{display:inline-block;height:64px;padding:0 70px;line-height:56px;font-size:clamp(24px,3vw,32px);border:0 solid transparent;border-image:url(img/ui_ribs_y.webp) 0 70 0 70 fill / 0 56px stretch;white-space:nowrap}
+.rib.r{border-image-source:url(img/ui_ribs_r.webp)}
+.hd p{margin-top:12px;color:var(--mute);font-weight:700}
+
+/* 三步上手：游戏内蓝色弹窗（九宫格） */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pop{position:relative;border:0 solid transparent;border-image:url(img/ui_pop_b.webp) 57 30 30 30 fill / 48px 25px 25px 25px stretch;padding:0 20px 24px;text-align:center}
+.pop h3{height:46px;line-height:46px;font-size:22px;margin-bottom:14px}
+.pop .n{position:absolute;left:-4px;top:-14px;width:46px;height:46px;display:grid;place-items:center;background:url(img/ui_dot_l.webp) center/contain no-repeat;font-size:24px;line-height:1}
+.pop .ico{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:3px solid var(--line);margin-bottom:14px}
+.pop p{color:#e8f0ff;font-size:15px}
+
+/* 特色 */
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;margin-bottom:72px}
+.feat:last-child{margin-bottom:0}
+.feat.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.feat.rev .pic{order:2}
+.pic{position:relative;aspect-ratio:16/9;border-radius:22px;padding:9px;background:#0b1430}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.pic:after{content:"";position:absolute;inset:0;border:0 solid transparent;border-image:url(img/ui_cfw_y.webp) 26 / 22px stretch;pointer-events:none}
+.ft{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ft img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.ft .rib{height:48px;line-height:42px;padding:0 52px;font-size:19px;border-image-width:0 42px}
+.feat h3{font-size:clamp(24px,2.6vw,32px);line-height:1.35;color:var(--gold);margin-bottom:10px}
+.feat p{color:var(--mute)}
+.feat ul{list-style:none;margin-top:14px}
+.feat li{position:relative;padding-left:24px;margin:6px 0;font-weight:700}
+.feat li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;transform:rotate(45deg);background:var(--gold);border:2px solid var(--line)}
+
+/* 名将：游戏内势力卡（卡底 + 立绘 + 卡框） */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.hc{position:relative;aspect-ratio:296/424;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.hc img{position:absolute;left:6%;right:6%;bottom:20%;width:88%;transition:transform .25s}
+.hc:hover img{transform:translateY(-4px) scale(1.04)}
+.hc:after{content:"";position:absolute;inset:0;background:var(--fr) center/100% 100% no-repeat;pointer-events:none}
+.hc b{position:absolute;left:7%;right:7%;bottom:6%;height:17%;display:grid;place-items:center;background:rgba(10,14,40,.82);border-radius:0 0 10px 10px;font:400 clamp(15px,1.6vw,19px)/1 "PP Title","PingFang SC",sans-serif;letter-spacing:.1em;z-index:1}
+.hc i{position:absolute;left:9%;top:5%;z-index:1;font:400 14px/22px "PP Title","PingFang SC",sans-serif;font-style:normal;padding:0 7px;border-radius:7px;background:rgba(10,14,40,.7)}
+.wei{background-image:url(img/fc_purple.webp);--fr:url(img/fc_purple_fr.webp)}
+.shu{background-image:url(img/fc_green.webp);--fr:url(img/fc_green_fr.webp)}
+.wu{background-image:url(img/fc_red.webp);--fr:url(img/fc_red_fr.webp)}
+.qun{background-image:url(img/fc_charcoal.webp);--fr:url(img/fc_charcoal_fr.webp)}
+.more{text-align:center;color:var(--mute);margin-top:24px;font-weight:700}
+
+/* 截图 */
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(16px,calc((100% - var(--wrap))/2)) 18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.shots figure{flex:0 0 min(680px,84vw);scroll-snap-align:center}
+.shots figcaption{text-align:center;font-weight:700;margin-top:10px}
+.arrows{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.arrows button{width:48px;height:48px;border-radius:14px;border:3px solid var(--line);background:linear-gradient(180deg,#ffe066,#ffc21a);box-shadow:0 4px 0 var(--line);font:900 22px/1 sans-serif;color:var(--line);cursor:pointer}
+.arrows button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+
+/* 收尾下载 */
+.cta{text-align:center}
+.cta .pop{max-width:620px;margin:0 auto;padding:0 24px 34px}
+.cta .icon{width:112px;height:112px;border-radius:26px;margin:6px auto 16px;border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.cta h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.cta p{color:#e8f0ff;font-weight:700;margin-bottom:24px}
+
+footer{background:#081330;border-top:3px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:#9fb0d4;font-size:13px;text-align:center}
+footer .health{max-width:560px;margin:0 auto 14px;line-height:1.9}
+footer .health span{display:inline-block}
+footer .health b{display:block;color:#d6e0f5;margin-bottom:4px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.hc img{transition:none}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .feat,.feat.rev{grid-template-columns:minmax(0,1fr);gap:20px}
+  .feat.rev .pic{order:0}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .top{height:54px}
+  .nav a:not(.btn){display:none}
+  .brand{font-size:18px}.brand img{width:34px;height:34px}
+  .hero .wrap{align-items:center;text-align:center}
+  .hero .logo{width:min(250px,64vw)}
+  .btn-l{height:62px;font-size:23px;padding:0 28px 0 10px}
+  .btn-l .tp{width:42px;height:42px;font-size:15px}
+  section{padding:60px 0}
+  .hd{margin-bottom:30px}
+  .rib{height:56px;line-height:49px;padding:0 56px;border-image-width:0 49px;font-size:24px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:30px}
+  .feat{margin-bottom:52px}
+  .ft img{width:54px;height:54px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hc i{font-size:12px;line-height:18px;padding:0 5px}
+}
+@media (max-width:760px) and (orientation:portrait){
+  .hero{display:block;min-height:0;max-height:none}
+  .hero:after{display:none}
+  .hero picture{position:relative;display:block;height:62vh;height:62svh;min-height:380px}
+  .hero picture:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,55,.55) 0,rgba(11,26,55,0) 14%),linear-gradient(0deg,var(--bg) 0,rgba(16,36,73,.6) 18%,rgba(16,36,73,0) 40%)}
+  .hero picture img{object-position:22% 38%}
+  .hero .in{margin-top:-84px;padding-bottom:44px}
+}
+@media (max-height:620px) and (min-width:761px){
+  .hero .logo{width:min(280px,30vw)}
+  .hero h1{font-size:26px}
+  .hero .sub{margin:4px 0 14px;font-size:15px}
+  .hero .in{padding-bottom:26px}
+  .btn-l{height:56px;font-size:21px;padding:0 26px 0 10px}
+  .btn-l .tp{width:38px;height:38px;font-size:14px}
+  .hero .note{margin-top:8px}
+}
+@media (max-width:760px) and (orientation:landscape){
+  .hero{min-height:100vh;min-height:100svh}
+  .hero .wrap{align-items:flex-end;text-align:right}
+  .hero .logo{width:min(240px,32vw)}
+  .hero .in{padding-bottom:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand t" href="#"><img src="img/icon.webp" alt="三国PP 图标" width="36" height="36">三国PP</a>
+    <nav class="nav">
+      <a href="#play">玩法</a>
+      <a href="#feature">特色</a>
+      <a href="#heroes">名将</a>
+      <a href="#shots">截图</a>
+      <a class="btn btn-s" href="https://www.taptap.cn/app/1175833" target="_blank" rel="noopener"><span class="tp">Tap</span>TapTap 下载</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width:760px) and (orientation:portrait)" srcset="img/hero_m.webp">
+    <source media="(max-width:1200px)" srcset="img/hero_1080.webp">
+    <img src="img/hero_1920.webp" alt="关羽过五关斩六将：一条行军线连穿五座城" fetchpriority="high">
+  </picture>
+  <div class="in">
+    <div class="wrap">
+      <img class="logo" src="img/logo.webp" alt="三国PP" width="900" height="419">
+      <h1 class="t st">一拖就攻城的 <em>Q 版三国</em></h1>
+      <p class="sub">城会自己长兵，手指一拖，派兵抢城。</p>
+      <a class="btn btn-l" href="https://www.taptap.cn/app/1175833" target="_blank" rel="noopener"><span class="tp">Tap</span>TapTap 下载</a>
+      <p class="note">免费畅玩 · 在 TapTap 搜索「三国PP」</p>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="hd rv"><h2 class="rib t st">三步上手</h2><p>不用记兵种克制，看准时机拖一下就行，一局几分钟。</p></div>
+    <div class="steps">
+      <div class="pop rv"><span class="n t st">1</span><h3 class="t st">城会长兵</h3><img class="ico" src="img/step_grow.webp" alt="城会自己长兵" loading="lazy" width="600" height="400"><p>占下的城每秒都在长兵，城越多、等级越高，兵长得越快。</p></div>
+      <div class="pop rv"><span class="n t st">2</span><h3 class="t st">一拖出兵</h3><img class="ico" src="img/step_drag.webp" alt="手指一拖派兵" loading="lazy" width="600" height="400"><p>从自己的城拖到对方的城，兵马立刻出发，沿路杀过去。</p></div>
+      <div class="pop rv"><span class="n t st">3</span><h3 class="t st">占城取胜</h3><img class="ico" src="img/step_win.webp" alt="兵多就占领敌城" loading="lazy" width="600" height="400"><p>兵比守军多就能占城；关键时刻放名将技能，一波翻盘。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="feature" class="alt">
+  <div class="wrap">
+    <div class="hd rv"><h2 class="rib t st">游戏特色</h2></div>
+
+    <div class="feat rv">
+      <div class="pic"><img src="img/shot_yiling.webp" alt="夷陵之战实机画面：兵马沿路线攻城" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="ft"><img src="img/ui_mode_free.webp" alt="" width="160" height="154"><span class="rib r t st">即时攻城</span></div>
+        <h3 class="t">手指一拖，城就是你的</h3>
+        <p>每一座城都是兵营。算好兵力、抓住空当，一条行军线就能连下数城；也要小心敌人趁你后方空虚来偷家。</p>
+        <ul><li>一局几分钟，节奏紧凑</li><li>升级城池、连线补给、关隘据守</li></ul>
+      </div>
+    </div>
+
+    <div class="feat rev rv">
+      <div class="pic"><img src="img/shot_ult.webp" alt="关羽放奥义「千里走单骑」，立绘切入" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="ft"><img src="img/ui_mode_camp.webp" alt="" width="160" height="180"><span class="rib r t st">名将出阵</span></div>
+        <h3 class="t">28 位名将，各有绝活</h3>
+        <p>曹操、刘备、孙权、吕布、关羽、诸葛亮……每位武将都有自己的技能和奥义，放大招时立绘切入，全场慢动作。</p>
+        <ul><li>升星变样，技能越练越强</li><li>专属本命武器，符文自由搭配</li></ul>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div class="pic"><img src="img/shot_world.webp" alt="统一天下：选择魏蜀吴或董卓" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="ft"><img src="img/ui_mode_world.webp" alt="" width="160" height="156"><span class="rib r t st">统一天下</span></div>
+        <h3 class="t">选一方势力，逐州打下汉末 13 州</h3>
+        <p>魏、蜀、吴，还是董卓？从一州起家，一州一州打过去，统一后还有传说武将来投。</p>
+        <ul><li>每州有不同地形与州主</li><li>打下的州在主页地图上亮起来</li></ul>
+      </div>
+    </div>
+
+    <div class="feat rev rv">
+      <div class="pic"><img src="img/shot_changban.webp" alt="长坂坡实机画面" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="ft"><img src="img/ui_mode_camp.webp" alt="" width="160" height="180"><span class="rib r t st">名场面战役</span></div>
+        <h3 class="t">亲手打一遍三国名场面</h3>
+        <p>官渡、长坂坡、赤壁、街亭、水淹七军……每一关都有专属地图和机关，三星通关拿宝箱。</p>
+        <ul><li>主线战役 + 挑战关</li><li>草原、水网、竹林、雪地，多种地形</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="wrap">
+    <div class="hd rv"><h2 class="rib t st">名将登场</h2><p>Q 版画风，一眼认出是谁。</p></div>
+    <div class="grid rv">
+      <div class="hc wei"><i>魏</i><img src="img/lord_wei.webp" alt="曹操"><b>曹操</b></div>
+      <div class="hc shu"><i>蜀</i><img src="img/lord_shu.webp" alt="刘备"><b>刘备</b></div>
+      <div class="hc wu"><i>吴</i><img src="img/lord_wu.webp" alt="孙权"><b>孙权</b></div>
+      <div class="hc qun"><i>群</i><img src="img/lord_dong.webp" alt="董卓"><b>董卓</b></div>
+      <div class="hc shu"><i>蜀</i><img src="img/h_guanyu.webp" alt="关羽"><b>关羽</b></div>
+      <div class="hc shu"><i>蜀</i><img src="img/h_zhugeliang.webp" alt="诸葛亮"><b>诸葛亮</b></div>
+      <div class="hc wu"><i>吴</i><img src="img/h_zhouyu.webp" alt="周瑜"><b>周瑜</b></div>
+      <div class="hc shu"><i>蜀</i><img src="img/h_zhaoyun.webp" alt="赵云"><b>赵云</b></div>
+      <div class="hc wei"><i>魏</i><img src="img/h_zhangliao.webp" alt="张辽"><b>张辽</b></div>
+      <div class="hc shu"><i>蜀</i><img src="img/h_zhangfei.webp" alt="张飞"><b>张飞</b></div>
+      <div class="hc qun"><i>群</i><img src="img/h_diaochan.webp" alt="貂蝉"><b>貂蝉</b></div>
+      <div class="hc wu"><i>吴</i><img src="img/h_xiaoqiao.webp" alt="小乔"><b>小乔</b></div>
+    </div>
+    <p class="more">还有吕布、甘宁、甄姬、黄月英、步练师等更多名将，进游戏招募。</p>
+  </div>
+</section>
+
+<section id="shots" class="alt">
+  <div class="wrap"><div class="hd rv"><h2 class="rib t st">游戏截图</h2></div></div>
+  <div class="shots" id="shotList">
+    <figure><div class="pic"><img src="img/shot_yiling.webp" alt="夷陵之战" loading="lazy"></div><figcaption>夷陵之战</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_changban.webp" alt="长坂坡" loading="lazy"></div><figcaption>长坂坡</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_water.webp" alt="水淹七军" loading="lazy"></div><figcaption>水淹七军</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_ult.webp" alt="关羽奥义" loading="lazy"></div><figcaption>名将奥义</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_lobby.webp" alt="主页天下地图" loading="lazy"></div><figcaption>主页 · 天下地图</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_world.webp" alt="统一天下" loading="lazy"></div><figcaption>统一天下</figcaption></figure>
+    <figure><div class="pic"><img src="img/shot_levels.webp" alt="主线战役选关" loading="lazy"></div><figcaption>主线战役</figcaption></figure>
+  </div>
+  <div class="arrows"><button type="button" id="prev" aria-label="上一张">‹</button><button type="button" id="next" aria-label="下一张">›</button></div>
+</section>
+
+<section class="cta">
+  <div class="wrap rv">
+    <div class="pop">
+      <h3 class="t st">三国PP</h3>
+      <img class="icon" src="img/icon.webp" alt="三国PP 图标" width="112" height="112">
+      <h2 class="t st">主公，城在等你</h2>
+      <p>三国PP 在 TapTap 免费畅玩</p>
+      <a class="btn btn-l" href="https://www.taptap.cn/app/1175833" target="_blank" rel="noopener"><span class="tp">Tap</span>TapTap 下载</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="health"><b>健康游戏忠告</b><span>抵制不良游戏，拒绝盗版游戏。</span><span>注意自我保护，谨防受骗上当。</span><br><span>适度游戏益脑，沉迷游戏伤身。</span><span>合理安排时间，享受健康生活。</span></p>
+    <p>© 2026 赤白游戏 · 三国PP</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function f(){top.classList.toggle('on',window.scrollY>40)}
+  f();window.addEventListener('scroll',f,{passive:true});
+  var L=document.getElementById('shotList');function go(d){var f=L.querySelector('figure');if(!f)return;L.scrollBy({left:d*(f.offsetWidth+20),behavior:'smooth'})}
+  document.getElementById('prev').addEventListener('click',function(){go(-1)});document.getElementById('next').addEventListener('click',function(){go(1)});
+  L.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});L.tabIndex=0;
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
